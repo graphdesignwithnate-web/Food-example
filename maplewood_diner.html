@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maplewood Kitchen — Family Restaurant & Diner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FAF6EE;--cream-dark:#F0E8D8;--cream-mid:#EDE3D0;
+  --charcoal:#1E1A14;--charcoal-soft:#2D2720;--charcoal-mid:#4A4035;
+  --red:#8B1A1A;--red-bright:#A52020;
+  --gold:#B8860B;--gold-light:#D4A017;
+  --wood:#6B4C2A;--wood-light:#8B6340;
+  --warm-white:#FFFDF8;--text-muted:#7A6C5C;
+  --border:rgba(107,76,42,0.15);
+  --shadow:0 4px 24px rgba(30,26,20,0.12);
+  --shadow-deep:0 8px 48px rgba(30,26,20,0.2);
+  --font-d:'Playfair Display',Georgia,serif;
+  --font-b:'Lora',Georgia,serif;
+  --font-s:'DM Sans',system-ui,sans-serif;
+  --nav-h:72px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-b);background:var(--cream);color:var(--charcoal);line-height:1.7;overflow-x:hidden}
+
+/* PAGE SYSTEM */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;transition:background .35s,box-shadow .35s}
+nav.scrolled{background:rgba(250,246,238,0.97);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--border),var(--shadow)}
+.nav-logo{font-family:var(--font-d);font-size:1.5rem;font-weight:700;color:var(--charcoal);text-decoration:none;letter-spacing:-.02em;cursor:pointer}
+.nav-logo span{color:var(--red)}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{font-family:var(--font-s);font-size:.875rem;font-weight:500;color:var(--charcoal-mid);text-decoration:none;letter-spacing:.04em;text-transform:uppercase;transition:color .2s;cursor:pointer}
+.nav-links a:hover,.nav-links a.active-link{color:var(--red)}
+.nav-cta{background:var(--red)!important;color:#fff!important;padding:.55rem 1.4rem;border-radius:2px}
+.nav-cta:hover{background:var(--red-bright)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--charcoal);transition:transform .3s,opacity .3s}
+
+/* BUTTONS */
+.btn-primary{font-family:var(--font-s);font-size:.9rem;font-weight:500;background:var(--red);color:#fff;padding:.85rem 2rem;text-decoration:none;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;transition:background .2s,transform .15s;border:none;cursor:pointer;display:inline-block}
+.btn-primary:hover{background:var(--red-bright);transform:translateY(-1px)}
+.btn-outline{font-family:var(--font-s);font-size:.9rem;font-weight:500;background:transparent;color:#fff;padding:.85rem 2rem;border:1px solid rgba(255,255,255,.5);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;transition:border-color .2s,background .2s;display:inline-block;cursor:pointer}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn-dark{font-family:var(--font-s);font-size:.9rem;font-weight:500;background:var(--charcoal);color:#fff;padding:.85rem 2rem;text-decoration:none;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;transition:background .2s;display:inline-block;cursor:pointer;border:none}
+.btn-dark:hover{background:var(--charcoal-soft)}
+
+/* SECTION HELPERS */
+.section-pad{padding:6rem 5vw}
+.section-label{font-family:var(--font-s);font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:.75rem;display:flex;align-items:center;gap:.75rem}
+.section-label::before{content:'';display:block;width:30px;height:1px;background:var(--red)}
+.section-title{font-family:var(--font-d);font-size:clamp(2rem,4vw,3.25rem);font-weight:700;color:var(--charcoal);line-height:1.1;letter-spacing:-.02em;max-width:600px}
+.section-title em{font-style:italic;color:var(--wood)}
+.section-subtitle{font-size:1rem;color:var(--text-muted);max-width:520px;margin-top:1rem;line-height:1.8}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ═══ PAGE: HOME ═══════════════════════════════════ */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(to right,rgba(15,10,5,.75) 0%,rgba(15,10,5,.4) 55%,rgba(15,10,5,.15) 100%),url('https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=1800&q=85') center/cover no-repeat;transform-origin:center}
+.hero-content{position:relative;z-index:2;padding:0 5vw;max-width:680px;margin-top:var(--nav-h)}
+.hero-kicker{font-family:var(--font-s);font-size:.75rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light);margin-bottom:1.25rem;display:flex;align-items:center;gap:.75rem}
+.hero-kicker::before{content:'';display:block;width:40px;height:1px;background:var(--gold-light)}
+.hero h1{font-family:var(--font-d);font-size:clamp(2.8rem,6vw,5rem);font-weight:700;color:#fff;line-height:1.08;letter-spacing:-.02em;margin-bottom:1.5rem}
+.hero h1 em{color:var(--gold-light);font-style:italic}
+.hero p{font-size:1.1rem;color:rgba(255,255,255,.82);max-width:480px;margin-bottom:2.5rem;line-height:1.75}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3.5rem}
+.hero-badges{display:flex;gap:2.5rem;flex-wrap:wrap}
+.hero-badge .val{font-family:var(--font-d);font-size:1.6rem;font-weight:700;color:#fff;line-height:1}
+.hero-badge .lbl{font-family:var(--font-s);font-size:.72rem;font-weight:400;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.1em;margin-top:.2rem}
+.hero-badge .stars{color:#F9C84B;font-size:.85rem;letter-spacing:1px}
+.strip{background:var(--red);color:#fff;padding:1rem 5vw;display:flex;gap:2rem;flex-wrap:wrap;align-items:center;justify-content:center}
+.strip-item{font-family:var(--font-s);font-size:.8rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:.5rem;opacity:.92}
+.strip-divider{width:1px;height:18px;background:rgba(255,255,255,.3)}
+
+/* HOME: QUICK LINKS */
+.quick-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;background:var(--charcoal)}
+.quick-link-item{padding:2.5rem 2rem;border-right:1px solid rgba(255,255,255,.07);text-align:center;cursor:pointer;transition:background .2s;text-decoration:none;display:block}
+.quick-link-item:last-child{border-right:none}
+.quick-link-item:hover{background:rgba(255,255,255,.04)}
+.ql-icon{font-size:2rem;margin-bottom:.75rem}
+.ql-title{font-family:var(--font-d);font-size:1.1rem;color:#fff;margin-bottom:.3rem}
+.ql-sub{font-family:var(--font-s);font-size:.78rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.08em}
+
+/* HOME: ABOUT PREVIEW */
+.about-preview{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;padding:6rem 5vw;background:var(--warm-white)}
+.about-images{position:relative;height:520px}
+.about-img-main{position:absolute;width:78%;height:400px;object-fit:cover;top:0;left:0;border-radius:8px;box-shadow:var(--shadow-deep)}
+.about-img-secondary{position:absolute;width:52%;height:240px;object-fit:cover;bottom:0;right:0;border-radius:8px;box-shadow:var(--shadow-deep);border:6px solid var(--warm-white)}
+.about-badge-float{position:absolute;bottom:100px;left:20px;background:var(--red);color:#fff;padding:1.2rem 1.5rem;border-radius:4px;text-align:center;box-shadow:var(--shadow);z-index:2}
+.about-badge-float .big{font-family:var(--font-d);font-size:2.2rem;font-weight:700;line-height:1}
+.about-badge-float .sm{font-family:var(--font-s);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.85;margin-top:.2rem}
+.about-body{font-size:1.05rem;line-height:1.85;color:var(--charcoal-mid);margin:1.5rem 0 2rem}
+.about-pillars{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:2rem}
+.pillar{padding:1.25rem;border:1px solid var(--border);border-radius:4px;background:var(--cream)}
+.pillar-icon{font-size:1.5rem;margin-bottom:.5rem}
+.pillar h4{font-family:var(--font-d);font-size:1rem;font-weight:600;color:var(--charcoal);margin-bottom:.3rem}
+.pillar p{font-family:var(--font-s);font-size:.82rem;color:var(--text-muted);line-height:1.6}
+
+/* HOME: FEATURED DISHES */
+.featured-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.75rem;margin-top:3rem}
+.dish-card{background:var(--warm-white);border-radius:8px;overflow:hidden;box-shadow:0 2px 16px rgba(30,26,20,.07);transition:transform .35s cubic-bezier(.25,.8,.25,1),box-shadow .35s}
+.dish-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-deep)}
+.dish-card-img-wrap{position:relative;height:240px;overflow:hidden}
+.dish-card img{width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.25,.8,.25,1)}
+.dish-card:hover img{transform:scale(1.07)}
+.dish-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,15,8,.55),transparent 60%)}
+.dish-tag{position:absolute;top:1rem;left:1rem;font-family:var(--font-s);font-size:.65rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;background:var(--red);color:#fff;padding:.3rem .7rem;border-radius:2px}
+.dish-card-body{padding:1.5rem}
+.dish-card-body h3{font-family:var(--font-d);font-size:1.2rem;font-weight:600;color:var(--charcoal);margin-bottom:.4rem}
+.dish-card-body p{font-family:var(--font-s);font-size:.83rem;color:var(--text-muted);line-height:1.65;margin-bottom:1rem}
+.dish-footer{display:flex;justify-content:space-between;align-items:center}
+.dish-price{font-family:var(--font-d);font-size:1.3rem;font-weight:700;color:var(--red)}
+.dish-more{font-family:var(--font-s);font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--wood);text-decoration:none;border-bottom:1px solid var(--wood-light);cursor:pointer;transition:color .2s}
+.dish-more:hover{color:var(--red);border-color:var(--red)}
+
+/* HOME: REVIEWS STRIP */
+.reviews-strip{background:var(--cream-dark)}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:3rem}
+.review-card{background:var(--warm-white);padding:2rem;border-radius:8px;position:relative;border:1px solid var(--border);transition:transform .25s,box-shadow .25s}
+.review-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.review-quote{font-size:4rem;line-height:1;color:var(--red);opacity:.2;font-family:var(--font-d);position:absolute;top:1rem;right:1.5rem;pointer-events:none}
+.review-stars{color:#F9C84B;font-size:.9rem;letter-spacing:2px;margin-bottom:1rem}
+.review-text{font-size:.95rem;color:var(--charcoal-mid);line-height:1.8;margin-bottom:1.5rem;font-style:italic}
+.reviewer{display:flex;align-items:center;gap:.875rem}
+.reviewer-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.reviewer-name{font-family:var(--font-d);font-size:.95rem;font-weight:600;color:var(--charcoal)}
+.reviewer-meta{font-family:var(--font-s);font-size:.75rem;color:var(--text-muted)}
+
+/* HOME: SPECIALS PREVIEW */
+.specials-bg{background:var(--charcoal-soft);position:relative;overflow:hidden}
+.specials-bg::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=60') center/cover;opacity:.1}
+.specials-inner{position:relative;z-index:2;padding:6rem 5vw}
+.specials-inner .section-label{color:var(--gold-light)}
+.specials-inner .section-label::before{background:var(--gold-light)}
+.specials-inner .section-title{color:#fff}
+.specials-inner .section-subtitle{color:rgba(255,255,255,.6)}
+.specials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3rem}
+.special-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;overflow:hidden;transition:transform .3s,border-color .3s}
+.special-card:hover{transform:translateY(-4px);border-color:var(--gold-light)}
+.special-card img{width:100%;height:220px;object-fit:cover;transition:transform .5s}
+.special-card:hover img{transform:scale(1.04)}
+.special-card-body{padding:1.5rem}
+.special-tag{font-family:var(--font-s);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-light);margin-bottom:.4rem}
+.special-card-body h3{font-family:var(--font-d);font-size:1.3rem;color:#fff;margin-bottom:.4rem}
+.special-card-body p{font-family:var(--font-s);font-size:.85rem;color:rgba(255,255,255,.6);line-height:1.6}
+.special-price{font-family:var(--font-d);font-size:1.4rem;color:var(--gold-light);font-weight:600;margin-top:.75rem}
+
+/* ═══ PAGE: MENU ════════════════════════════════════ */
+.menu-hero{height:360px;position:relative;display:flex;align-items:flex-end;padding:0 5vw 3rem}
+.menu-hero-bg{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,10,5,.85) 30%,rgba(15,10,5,.4)),url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&q=80') center/cover}
+.menu-hero-content{position:relative;z-index:2}
+.menu-hero h1{font-family:var(--font-d);font-size:clamp(2.5rem,5vw,4rem);color:#fff;font-weight:700;line-height:1.1}
+.menu-hero p{font-family:var(--font-s);color:rgba(255,255,255,.7);font-size:1rem;margin-top:.5rem}
+.menu-categories{display:flex;gap:0;background:var(--charcoal);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.menu-cat-btn{font-family:var(--font-s);font-size:.8rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);padding:1.1rem 2rem;border:none;background:none;cursor:pointer;white-space:nowrap;position:relative;transition:color .2s}
+.menu-cat-btn::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold-light);transform:scaleX(0);transition:transform .25s}
+.menu-cat-btn.active{color:var(--gold-light)}
+.menu-cat-btn.active::after{transform:scaleX(1)}
+.menu-section-wrap{background:var(--warm-white);padding:4rem 5vw}
+.menu-panel{display:none}
+.menu-panel.active{display:block}
+.menu-cat-title{font-family:var(--font-d);font-size:1.75rem;color:var(--charcoal);margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid var(--border);display:flex;align-items:baseline;gap:1rem}
+.menu-cat-title span{font-family:var(--font-s);font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.menu-items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1px;background:var(--border);border:1px solid var(--border)}
+.menu-item{background:var(--warm-white);padding:1.5rem;display:flex;gap:1rem;align-items:flex-start;transition:background .2s}
+.menu-item:hover{background:var(--cream)}
+.menu-item-img{width:88px;height:88px;border-radius:4px;object-fit:cover;flex-shrink:0;transition:transform .3s}
+.menu-item:hover .menu-item-img{transform:scale(1.05)}
+.menu-item-info{flex:1}
+.menu-item-info h4{font-family:var(--font-d);font-size:1.05rem;font-weight:600;color:var(--charcoal);margin-bottom:.3rem}
+.menu-item-info p{font-family:var(--font-s);font-size:.8rem;color:var(--text-muted);line-height:1.55}
+.menu-item-badges{display:flex;gap:.4rem;margin-top:.5rem;flex-wrap:wrap}
+.badge{font-family:var(--font-s);font-size:.62rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .5rem;border-radius:2px}
+.badge-popular{background:rgba(139,26,26,.1);color:var(--red)}
+.badge-new{background:rgba(184,134,11,.12);color:var(--gold)}
+.badge-veg{background:rgba(50,120,50,.1);color:#2d6a2d}
+.menu-item-price{font-family:var(--font-d);font-size:1.1rem;font-weight:600;color:var(--red);flex-shrink:0;margin-left:auto;padding-left:.75rem;padding-top:.15rem}
+
+/* ═══ PAGE: ABOUT ════════════════════════════════════ */
+.about-hero{height:480px;position:relative;display:flex;align-items:center;padding:0 5vw}
+.about-hero-bg{position:absolute;inset:0;background:linear-gradient(to right,rgba(15,10,5,.8) 0%,rgba(15,10,5,.3) 60%),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&q=80') center/cover}
+.about-hero-content{position:relative;z-index:2}
+.about-hero h1{font-family:var(--font-d);font-size:clamp(2.5rem,5vw,4rem);color:#fff;font-weight:700;line-height:1.1;max-width:560px}
+.about-hero p{font-family:var(--font-s);color:rgba(255,255,255,.7);font-size:1rem;margin-top:.75rem;max-width:480px}
+.about-full-story{padding:6rem 5vw;background:var(--warm-white);max-width:1200px;margin:0 auto}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:4rem}
+.story-body p{font-size:1.05rem;line-height:1.9;color:var(--charcoal-mid);margin-bottom:1.5rem}
+.story-body blockquote{border-left:3px solid var(--red);padding:1rem 1.5rem;margin:2rem 0;background:var(--cream);border-radius:0 4px 4px 0}
+.story-body blockquote p{font-family:var(--font-d);font-style:italic;font-size:1.15rem;color:var(--charcoal);margin:0}
+.story-images{display:flex;flex-direction:column;gap:1rem;position:sticky;top:calc(var(--nav-h) + 2rem)}
+.story-images img{width:100%;border-radius:8px;object-fit:cover}
+.story-images img:first-child{height:300px}
+.story-images img:last-child{height:200px}
+.team-section{padding:5rem 5vw;background:var(--cream-dark)}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem;margin-top:3rem}
+.team-card{text-align:center}
+.team-card img{width:160px;height:160px;border-radius:50%;object-fit:cover;margin:0 auto 1.25rem;display:block;border:4px solid var(--cream);box-shadow:var(--shadow)}
+.team-card h3{font-family:var(--font-d);font-size:1.2rem;color:var(--charcoal);margin-bottom:.2rem}
+.team-card .role{font-family:var(--font-s);font-size:.78rem;color:var(--red);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem}
+.team-card p{font-family:var(--font-s);font-size:.85rem;color:var(--text-muted);line-height:1.65}
+.values-section{padding:5rem 5vw;background:var(--charcoal)}
+.values-section .section-label{color:var(--gold-light)}
+.values-section .section-label::before{background:var(--gold-light)}
+.values-section .section-title{color:#fff}
+.values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem;margin-top:3rem}
+.value-item{padding:2rem;border:1px solid rgba(255,255,255,.08);border-radius:8px}
+.value-item .icon{font-size:2.5rem;margin-bottom:1rem}
+.value-item h4{font-family:var(--font-d);font-size:1.1rem;color:#fff;margin-bottom:.5rem}
+.value-item p{font-family:var(--font-s);font-size:.85rem;color:rgba(255,255,255,.55);line-height:1.7}
+
+/* ═══ PAGE: SPECIALS ═══════════════════════════════ */
+.specials-page-hero{height:400px;position:relative;display:flex;align-items:center;padding:0 5vw}
+.specials-page-hero-bg{position:absolute;inset:0;background:linear-gradient(to right,rgba(15,10,5,.8),rgba(15,10,5,.3)),url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80') center/cover}
+.specials-page-hero-content{position:relative;z-index:2}
+.specials-page-hero h1{font-family:var(--font-d);font-size:clamp(2.5rem,5vw,4rem);color:#fff;font-weight:700}
+.specials-page-hero p{font-family:var(--font-s);color:rgba(255,255,255,.7);font-size:1rem;margin-top:.6rem}
+.specials-category{padding:5rem 5vw;border-bottom:1px solid var(--border)}
+.specials-category:last-child{border-bottom:none}
+.specials-category:nth-child(even){background:var(--cream-dark)}
+.specials-big-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin-top:2.5rem}
+.specials-big-card{background:var(--warm-white);border-radius:8px;overflow:hidden;box-shadow:0 2px 12px rgba(30,26,20,.08);transition:transform .3s,box-shadow .3s}
+.specials-big-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-deep)}
+.specials-big-card img{width:100%;height:260px;object-fit:cover;transition:transform .5s}
+.specials-big-card:hover img{transform:scale(1.05)}
+.specials-big-card-body{padding:1.75rem}
+.special-label{font-family:var(--font-s);font-size:.68rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-bottom:.5rem}
+.specials-big-card-body h3{font-family:var(--font-d);font-size:1.35rem;font-weight:700;color:var(--charcoal);margin-bottom:.5rem}
+.specials-big-card-body p{font-family:var(--font-s);font-size:.85rem;color:var(--text-muted);line-height:1.7;margin-bottom:1rem}
+.special-meta{display:flex;justify-content:space-between;align-items:center;padding-top:1rem;border-top:1px solid var(--border)}
+.special-meta-price{font-family:var(--font-d);font-size:1.5rem;font-weight:700;color:var(--red)}
+.special-meta-avail{font-family:var(--font-s);font-size:.75rem;color:var(--text-muted);text-align:right}
+
+/* ═══ PAGE: GALLERY ════════════════════════════════ */
+.gallery-hero{height:360px;position:relative;display:flex;align-items:center;padding:0 5vw}
+.gallery-hero-bg{position:absolute;inset:0;background:linear-gradient(to right,rgba(15,10,5,.8),rgba(15,10,5,.3)),url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1600&q=80') center/cover}
+.gallery-hero-content{position:relative;z-index:2}
+.gallery-hero h1{font-family:var(--font-d);font-size:clamp(2.5rem,5vw,4rem);color:#fff;font-weight:700}
+.gallery-hero p{font-family:var(--font-s);color:rgba(255,255,255,.7);font-size:1rem;margin-top:.6rem}
+.gallery-filter{display:flex;gap:0;background:var(--charcoal);overflow-x:auto}
+.gf-btn{font-family:var(--font-s);font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);padding:1rem 1.75rem;border:none;background:none;cursor:pointer;white-space:nowrap;transition:color .2s}
+.gf-btn.active{color:var(--gold-light)}
+.gallery-main{padding:3rem 5vw;background:var(--warm-white)}
+.gallery-masonry{columns:3;column-gap:1rem;margin-top:.5rem}
+.gallery-masonry-item{break-inside:avoid;margin-bottom:1rem;border-radius:6px;overflow:hidden;cursor:pointer;position:relative;display:block}
+.gallery-masonry-item img{width:100%;display:block;transition:transform .5s cubic-bezier(.25,.8,.25,1)}
+.gallery-masonry-item:hover img{transform:scale(1.05)}
+.gm-overlay{position:absolute;inset:0;background:rgba(20,15,8,0);display:flex;align-items:center;justify-content:center;transition:background .3s}
+.gallery-masonry-item:hover .gm-overlay{background:rgba(20,15,8,.35)}
+.gm-overlay svg{opacity:0;transform:scale(.8);transition:opacity .3s,transform .3s}
+.gallery-masonry-item:hover .gm-overlay svg{opacity:1;transform:scale(1)}
+.gm-caption{position:absolute;bottom:0;left:0;right:0;padding:.75rem 1rem;background:linear-gradient(to top,rgba(15,10,5,.7),transparent);font-family:var(--font-s);font-size:.8rem;color:rgba(255,255,255,.9);opacity:0;transition:opacity .3s}
+.gallery-masonry-item:hover .gm-caption{opacity:1}
+
+/* ═══ PAGE: CONTACT ════════════════════════════════ */
+.contact-hero{height:360px;position:relative;display:flex;align-items:center;padding:0 5vw}
+.contact-hero-bg{position:absolute;inset:0;background:linear-gradient(to right,rgba(15,10,5,.8),rgba(15,10,5,.3)),url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=70') center/cover}
+.contact-hero-content{position:relative;z-index:2}
+.contact-hero h1{font-family:var(--font-d);font-size:clamp(2.5rem,5vw,4rem);color:#fff;font-weight:700}
+.contact-hero p{font-family:var(--font-s);color:rgba(255,255,255,.7);font-size:1rem;margin-top:.6rem}
+.contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:5rem;padding:6rem 5vw;background:var(--warm-white)}
+.res-form{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem}
+.res-form .full{grid-column:span 2}
+.form-group{display:flex;flex-direction:column;gap:.4rem}
+.form-group label{font-family:var(--font-s);font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--charcoal-mid)}
+.form-group input,.form-group select,.form-group textarea{font-family:var(--font-s);font-size:.9rem;padding:.75rem 1rem;border:1px solid var(--border);border-radius:4px;background:var(--cream);color:var(--charcoal);transition:border-color .2s;outline:none;-webkit-appearance:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--red)}
+.form-group textarea{height:120px;resize:vertical}
+.contact-sidebar{padding-top:3rem}
+.contact-info-card{background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:2rem;margin-bottom:1.5rem}
+.contact-info-card h3{font-family:var(--font-d);font-size:1.2rem;color:var(--charcoal);margin-bottom:1.25rem}
+.contact-info-row{display:flex;gap:.875rem;align-items:flex-start;margin-bottom:1.25rem}
+.contact-info-row:last-child{margin-bottom:0}
+.ci-icon{width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem}
+.ci-label{font-family:var(--font-s);font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:.15rem}
+.ci-value{font-family:var(--font-s);font-size:.9rem;color:var(--charcoal)}
+.ci-value a{color:var(--red);text-decoration:none}
+.hours-card{background:var(--charcoal);border-radius:8px;padding:2rem}
+.hours-card h3{font-family:var(--font-d);font-size:1.2rem;color:#fff;margin-bottom:1.25rem}
+.hr-row{display:flex;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.07);font-family:var(--font-s);font-size:.85rem}
+.hr-row:last-child{border-bottom:none}
+.hr-day{color:rgba(255,255,255,.55)}
+.hr-time{color:#fff;font-weight:500}
+.map-link{display:flex;align-items:center;justify-content:center;gap:.75rem;margin-top:1.5rem;padding:1rem;background:var(--cream);border:1px solid var(--border);border-radius:4px;text-decoration:none;font-family:var(--font-s);font-size:.85rem;color:var(--charcoal-mid);transition:border-color .2s,color .2s}
+.map-link:hover{border-color:var(--red);color:var(--red)}
+.form-success{display:none;background:#f0f8f0;border:1px solid rgba(50,120,50,.3);border-radius:4px;padding:1.5rem;text-align:center;font-family:var(--font-s);font-size:.95rem;color:#2d6a2d;margin-top:1rem}
+
+/* FOOTER */
+footer{background:var(--charcoal);border-top:1px solid rgba(255,255,255,.06);padding:4rem 5vw 2rem;color:rgba(255,255,255,.65)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand .nav-logo{color:#fff;font-size:1.75rem;display:block;margin-bottom:1rem}
+.footer-brand p{font-family:var(--font-s);font-size:.85rem;line-height:1.7;color:rgba(255,255,255,.5);margin-bottom:1.5rem}
+.social-links{display:flex;gap:.75rem}
+.social-link{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);text-decoration:none;transition:border-color .2s,color .2s;font-size:.9rem}
+.social-link:hover{border-color:var(--gold-light);color:var(--gold-light)}
+.footer-col h4{font-family:var(--font-d);font-size:1rem;font-weight:600;color:#fff;margin-bottom:1.25rem}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:.6rem}
+.footer-col ul li a,.footer-col ul li{font-family:var(--font-s);font-size:.83rem;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;cursor:pointer}
+.footer-col ul li a:hover{color:var(--gold-light)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-family:var(--font-s);font-size:.78rem;color:rgba(255,255,255,.3)}
+
+/* MOBILE CTA */
+.mobile-cta{position:fixed;bottom:0;left:0;right:0;z-index:199;display:none;background:var(--red);padding:.875rem 1.5rem;align-items:center;justify-content:center}
+.mobile-cta a{font-family:var(--font-s);font-size:.95rem;font-weight:500;color:#fff;text-decoration:none;display:flex;align-items:center;gap:.5rem}
+
+/* LIGHTBOX */
+.lightbox{display:none;position:fixed;inset:0;z-index:999;background:rgba(10,8,5,.95);align-items:center;justify-content:center}
+.lightbox.open{display:flex}
+.lightbox img{max-width:92vw;max-height:88vh;border-radius:4px;object-fit:contain}
+.lb-close{position:absolute;top:1.5rem;right:1.5rem;background:rgba(255,255,255,.12);border:none;color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.4rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.lb-close:hover{background:var(--red)}
+
+/* IMG FALLBACK */
+img{background:var(--cream-mid)}
+img.broken{opacity:.4}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .about-preview{grid-template-columns:1fr;gap:3rem;padding:4rem 5vw}
+  .about-images{height:360px}
+  .about-img-main{height:280px}
+  .about-img-secondary{height:180px}
+  .story-grid{grid-template-columns:1fr}
+  .story-images{position:static}
+  .story-images img:first-child{height:240px}
+  .story-images img:last-child{height:180px}
+  .contact-grid{grid-template-columns:1fr;gap:3rem;padding:4rem 5vw}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+  .gallery-masonry{columns:2}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:var(--nav-h);left:0;right:0;background:var(--cream);padding:2rem 5vw;box-shadow:var(--shadow);gap:1.5rem;border-top:1px solid var(--border)}
+  .hamburger{display:flex}
+  .quick-links{grid-template-columns:1fr 1fr}
+  .quick-link-item{border-right:none;border-bottom:1px solid rgba(255,255,255,.07)}
+  .mobile-cta{display:flex}
+  body{padding-bottom:58px}
+  .res-form{grid-template-columns:1fr}
+  .res-form .full{grid-column:span 1}
+  .about-pillars{grid-template-columns:1fr}
+  .values-grid{grid-template-columns:1fr}
+  .gallery-masonry{columns:1}
+}
+@media(max-width:580px){
+  .hero-btns{flex-direction:column}
+  .hero-badges{gap:1.5rem}
+  .footer-grid{grid-template-columns:1fr}
+  .specials-big-grid{grid-template-columns:1fr}
+  .reviews-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" onclick="navigate('home')">Maplewood <span>Kitchen</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="navigate('home')" data-page="home">Home</a></li>
+    <li><a onclick="navigate('about')" data-page="about">Our Story</a></li>
+    <li><a onclick="navigate('specials')" data-page="specials">Specials</a></li>
+    <li><a onclick="navigate('menu')" data-page="menu">Menu</a></li>
+    <li><a onclick="navigate('gallery')" data-page="gallery">Gallery</a></li>
+    <li><a onclick="navigate('contact')" data-page="contact" class="nav-cta">Reservations</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══════════════════ PAGE: HOME ═══════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-content">
+      <p class="hero-kicker">Est. 1987 · Brockton, Massachusetts</p>
+      <h1>Local Favorites<br>Made <em>Fresh</em><br>Every Day</h1>
+      <p>Family-owned restaurant serving fresh homemade meals, breakfast favorites, and local classics since 1987. Where every plate tells a story.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="navigate('menu')">View Our Menu</button>
+        <a href="tel:+15085551234" class="btn-outline">📞 Call Now</a>
+      </div>
+      <div class="hero-badges">
+        <div class="hero-badge"><span class="val stars">★★★★★</span><span class="lbl">4.9 · 800+ Reviews</span></div>
+        <div class="hero-badge"><span class="val">36 yrs</span><span class="lbl">Family Owned</span></div>
+        <div class="hero-badge"><span class="val">100%</span><span class="lbl">Fresh Daily</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRIP -->
+  <div class="strip">
+    <div class="strip-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>Open Daily 6am – 10pm</div>
+    <div class="strip-divider"></div>
+    <div class="strip-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Family Owned Since 1987</div>
+    <div class="strip-divider"></div>
+    <div class="strip-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>Homemade Recipes Daily</div>
+    <div class="strip-divider"></div>
+    <div class="strip-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/></svg>Fresh Local Ingredients</div>
+  </div>
+
+  <!-- QUICK LINKS -->
+  <div class="quick-links">
+    <a class="quick-link-item" onclick="navigate('menu')"><div class="ql-icon">🍳</div><div class="ql-title">Full Menu</div><div class="ql-sub">Breakfast · Lunch · Dinner</div></a>
+    <a class="quick-link-item" onclick="navigate('specials')"><div class="ql-icon">⭐</div><div class="ql-title">This Week's Specials</div><div class="ql-sub">Daily & Weekend Dishes</div></a>
+    <a class="quick-link-item" onclick="navigate('gallery')"><div class="ql-icon">📸</div><div class="ql-title">Photo Gallery</div><div class="ql-sub">Food · Atmosphere · Staff</div></a>
+    <a class="quick-link-item" onclick="navigate('contact')"><div class="ql-icon">📅</div><div class="ql-title">Reserve a Table</div><div class="ql-sub">Walk-ins also welcome</div></a>
+  </div>
+
+  <!-- ABOUT PREVIEW -->
+  <div class="about-preview">
+    <div class="about-images reveal">
+      <img class="about-img-main" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="Maplewood Kitchen dining room" loading="lazy" onerror="this.classList.add('broken')">
+      <img class="about-img-secondary" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Chef preparing fresh food" loading="lazy" onerror="this.classList.add('broken')">
+      <div class="about-badge-float"><div class="big">36</div><div class="sm">Years of<br>Tradition</div></div>
+    </div>
+    <div class="reveal">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">A Table Always Set<br>for <em>Family & Friends</em></h2>
+      <p class="about-body">In 1987, Eleanor and Robert Maplewood opened a small corner diner with a simple dream: feed their neighbors the way a grandmother would. Three generations later, we still crack every egg by hand and bake our pies from Eleanor's original Vermont recipes.</p>
+      <div class="about-pillars">
+        <div class="pillar"><div class="pillar-icon">🌾</div><h4>Farm Fresh</h4><p>Local New England farms, delivered every morning.</p></div>
+        <div class="pillar"><div class="pillar-icon">🍳</div><h4>Made From Scratch</h4><p>Every sauce, soup, and pie baked in-house daily.</p></div>
+        <div class="pillar"><div class="pillar-icon">👨‍👩‍👧</div><h4>Family Atmosphere</h4><p>Where kids eat first and neighbors catch up.</p></div>
+        <div class="pillar"><div class="pillar-icon">⭐</div><h4>36 Years of Love</h4><p>Serving the same community since the Reagan years.</p></div>
+      </div>
+      <div style="margin-top:2rem"><button class="btn-dark" onclick="navigate('about')">Read Our Full Story →</button></div>
+    </div>
+  </div>
+
+  <!-- SPECIALS PREVIEW -->
+  <section class="specials-bg">
+    <div class="specials-inner">
+      <p class="section-label">This Week</p>
+      <h2 class="section-title" style="color:#fff">Chef's Specials &<br><em style="color:var(--gold-light)">Seasonal Favorites</em></h2>
+      <p class="section-subtitle">Fresh specials crafted weekly from the best of what's in season.</p>
+      <div class="specials-grid">
+        <div class="special-card reveal">
+          <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80" alt="Buttermilk Pancakes" loading="lazy" onerror="this.classList.add('broken')">
+          <div class="special-card-body"><p class="special-tag">Weekend Brunch</p><h3>Stacked Buttermilk Pancakes</h3><p>Three fluffy cakes with Vermont maple syrup and seasonal berries.</p><p class="special-price">$12.95</p></div>
+        </div>
+        <div class="special-card reveal">
+          <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=600&q=80" alt="Smash Burger" loading="lazy" onerror="this.classList.add('broken')">
+          <div class="special-card-body"><p class="special-tag">Daily Special</p><h3>The Maplewood Smash Burger</h3><p>Double smash patty, house sauce, sharp cheddar, caramelized onions on brioche.</p><p class="special-price">$15.50</p></div>
+        </div>
+        <div class="special-card reveal">
+          <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80" alt="Apple Crumble" loading="lazy" onerror="this.classList.add('broken')">
+          <div class="special-card-body"><p class="special-tag">Seasonal</p><h3>Warm Apple Crumble Pie</h3><p>Eleanor's original recipe — McIntosh apples, brown sugar crumble, cinnamon cream.</p><p class="special-price">$7.50</p></div>
+        </div>
+      </div>
+      <div style="margin-top:2.5rem;text-align:center"><button class="btn-primary" onclick="navigate('specials')" style="background:var(--gold-light);color:var(--charcoal)">See All Specials →</button></div>
+    </div>
+  </section>
+
+  <!-- FEATURED DISHES -->
+  <section class="section-pad" style="background:var(--cream-dark)">
+    <p class="section-label">Most Loved</p>
+    <h2 class="section-title">Dishes People<br><em>Come Back For</em></h2>
+    <p class="section-subtitle">Decades of regulars — these are the plates they never stop ordering.</p>
+    <div class="featured-grid">
+      <div class="dish-card reveal">
+        <div class="dish-card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&q=80" alt="Full Breakfast" loading="lazy" onerror="this.classList.add('broken')">
+          <div class="dish-overlay"></div><span class="dish-tag">Fan Favorite</span>
+        </div>
+        <div class="dish-card-body">
+          <h3>The Full Maplewood Breakfast</h3>
+          <p>Two eggs any style, crispy bacon or house sausage, golden home fries, toast, and Eleanor's house jam.</p>
+          <div class="dish-footer"><span class="dish-price">$14.95</span><a class="dish-more" onclick="navigate('menu')">Order Today →</a></div>
+        </div>
+      </div>
+      <div class="dish-card reveal">
+        <div class="dish-card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=600&q=80" alt="Smash Burger" loading="lazy" onerror="this.classList.add('broken')">
+          <div class="dish-overlay"></div><span class="dish-tag">Customer Obsession</span>
+        </div>
+        <div class="dish-card-body">
+          <h3>The Maplewood Smash Burger</h3>
+          <p>Double-smashed local beef, house special sauce, Vermont cheddar, caramelized onions, brioche bun.</p>
+          <div class="dish-footer"><span class="dish-price">$15.50</span><a class="dish-more" onclick="navigate('menu')">Order Today →</a></div>
+        </div>
+      </div>
+      <div class="dish-card reveal">
+        <div class="dish-card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?w=600&q=80" alt="Apple Pie" loading="lazy" onerror="this.classList.add('broken')">
+          <div class="dish-overlay"></div><span class="dish-tag">Eleanor's Recipe</span>
+        </div>
+        <div class="dish-card-body">
+          <h3>Eleanor's Apple Pie</h3>
+          <p>Baked every morning from a recipe unchanged since 1962. McIntosh apples, brown sugar, and a crust that shatters just right.</p>
+          <div class="dish-footer"><span class="dish-price">$7.50</span><a class="dish-more" onclick="navigate('menu')">Save Me a Slice →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section-pad reviews-strip">
+    <p class="section-label">What People Say</p>
+    <h2 class="section-title">Honest Words from<br><em>Our Regulars</em></h2>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <span class="review-quote">"</span>
+        <p class="review-stars">★★★★★</p>
+        <p class="review-text">"I've been coming here every Saturday morning for 22 years. The pancakes are better than anything I've ever had, and the staff remembers my order before I sit down."</p>
+        <div class="reviewer">
+          <img class="reviewer-avatar" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&q=80" alt="Sarah M." loading="lazy" onerror="this.classList.add('broken')">
+          <div><p class="reviewer-name">Sarah M.</p><p class="reviewer-meta">Brockton local · 22-year regular</p></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <span class="review-quote">"</span>
+        <p class="review-stars">★★★★★</p>
+        <p class="review-text">"Brought my family from out of town and they couldn't believe a place this good exists. The pot roast dinner tasted like Sunday supper at my grandma's."</p>
+        <div class="reviewer">
+          <img class="reviewer-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="David K." loading="lazy" onerror="this.classList.add('broken')">
+          <div><p class="reviewer-name">David K.</p><p class="reviewer-meta">Boston, MA · Family visit</p></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <span class="review-quote">"</span>
+        <p class="review-stars">★★★★★</p>
+        <p class="review-text">"The smash burger is legitimately the best burger I've had in Massachusetts. Warm staff, fast food, honest price. Maplewood Kitchen is what all diners should aspire to be."</p>
+        <div class="reviewer">
+          <img class="reviewer-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Jen R." loading="lazy" onerror="this.classList.add('broken')">
+          <div><p class="reviewer-name">Jen R.</p><p class="reviewer-meta">Brockton, MA · Google Review</p></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:1.5rem;margin-top:2.5rem;flex-wrap:wrap;align-items:center;justify-content:center">
+      <div style="font-family:var(--font-d);font-size:4rem;font-weight:700;color:var(--charcoal);line-height:1">4.9</div>
+      <div><div style="color:#F9C84B;font-size:1.4rem;letter-spacing:3px">★★★★★</div><div style="font-family:var(--font-s);font-size:.85rem;color:var(--text-muted);margin-top:.2rem">Based on 840+ reviews across Google, Yelp &amp; TripAdvisor</div></div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section style="background:var(--red);padding:4rem 5vw;text-align:center">
+    <h2 style="font-family:var(--font-d);font-size:clamp(1.75rem,3vw,2.5rem);color:#fff;margin-bottom:.75rem">Ready to Join Us?</h2>
+    <p style="font-family:var(--font-s);color:rgba(255,255,255,.75);font-size:1rem;margin-bottom:2rem">Walk-ins always welcome — or book a table for your next visit.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center">
+      <button class="btn-outline" onclick="navigate('contact')">Reserve a Table</button>
+      <a href="tel:+15085551234" class="btn-outline">📞 Call (508) 555-1234</a>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+<!-- ═══════════════════ PAGE: MENU ════════════════════ -->
+<div class="page" id="page-menu">
+  <div class="menu-hero" style="margin-top:var(--nav-h)">
+    <div class="menu-hero-bg"></div>
+    <div class="menu-hero-content">
+      <p style="font-family:var(--font-s);font-size:.75rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light);margin-bottom:.75rem">Maplewood Kitchen</p>
+      <h1 class="menu-hero h1">Our Full Menu</h1>
+      <p class="menu-hero p">Made fresh every morning. Ask your server about today's specials.</p>
+    </div>
+  </div>
+  <div class="menu-categories">
+    <button class="menu-cat-btn active" data-tab="breakfast">🍳 Breakfast</button>
+    <button class="menu-cat-btn" data-tab="lunch">🥪 Lunch</button>
+    <button class="menu-cat-btn" data-tab="dinner">🍽️ Dinner</button>
+    <button class="menu-cat-btn" data-tab="desserts">🥧 Desserts</button>
+    <button class="menu-cat-btn" data-tab="drinks">☕ Drinks</button>
+  </div>
+  <div class="menu-section-wrap">
+
+    <div class="menu-panel active" id="tab-breakfast">
+      <h2 class="menu-cat-title">Breakfast <span>Served All Day</span></h2>
+      <div class="menu-items-grid">
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=200&q=75" alt="Pancakes" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>Classic Buttermilk Pancakes</h4><p>Three golden cakes, real Vermont maple syrup, whipped butter</p><div class="menu-item-badges"><span class="badge badge-popular">★ Fan Favorite</span></div></div><span class="menu-item-price">$10.95</span></div>
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=200&q=75" alt="French Toast" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>Thick-Cut French Toast</h4><p>Brioche bread, cinnamon custard, powdered sugar, seasonal fruit</p></div><span class="menu-item-price">$11.50</span></div>
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=200&q=75" alt="Veggie Omelet" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>Garden Veggie Omelet</h4><p>Three eggs, fresh peppers, onions, mushrooms, goat cheese</p><div class="menu-item-badges"><span class="badge badge-veg">✓ Vegetarian</span></div></div><span class="menu-item-price">$12.95</span></div>
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1528736235302-52922df5c122?w=200&q=75" alt="Breakfast Sandwich" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>The Morning Stack Sandwich</h4><p>Fried egg, sharp cheddar, maple bacon, toasted English muffin</p></div><span class="menu-item-price">$10.50</span></div>
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200&q=75" alt="Eggs Benedict" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>Eggs Benedict</h4><p>Poached eggs, Canadian bacon, house hollandaise, toasted muffin</p><div class="menu-item-badges"><span class="badge badge-popular">★ Fan Favorite</span></div></div><span class="menu-item-price">$13.95</span></div>
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1481070414801-51fd732d7184?w=200&q=75" alt="Full Breakfast" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>The Full Maplewood Breakfast</h4><p>2 eggs any style, bacon or sausage, home fries, toast &amp; jam</p></div><span class="menu-item-price">$14.95</span></div>
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?w=200&q=75" alt="Avocado Toast" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>Smashed Avocado Toast</h4><p>Thick sourdough, seasoned avocado, poached egg, chili flakes, microgreens</p><div class="menu-item-badges"><span class="badge badge-new">New</span><span class="badge badge-veg">✓ Vegetarian</span></div></div><span class="menu-item-price">$13.50</span></div>
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1609167830220-7164aa360951?w=200&q=75" alt="Waffles" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>Belgian Waffles</h4><p>Crispy outside, fluffy inside, served with fresh strawberries and whipped cream</p></div><span class="menu-item-price">$11.95</span></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="tab-lunch">
+      <h2 class="menu-cat-title">Lunch <span>11am – 4pm</span></h2>
+      <div class="menu-items-grid">
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&q=75" alt="Burger" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>Classic Half-Pound Burger</h4><p>House blend beef, lettuce, tomato, onion, pickle, special sauce</p><div class="menu-item-badges"><span class="badge badge-popular">★ Fan Favorite</span></div></div><span class="menu-item-price">$14.95</span></div>
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1509722747041-616f39b57569?w=200&q=75" alt="Turkey Club" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>Turkey Club Sandwich</h4><p>Sliced turkey, bacon, avocado, lettuce, tomato on toasted sourdough</p></div><span class="menu-item-price">$13.50</span></div>
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=200&q=75" alt="Harvest Salad" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>Harvest Grain Salad</h4><p>Farro, roasted beets, candied walnuts, goat cheese, honey vinaigrette</p><div class="menu-item-badges"><span class="badge badge-veg">✓ Vegetarian</span></div></div><span class="menu-item-price">$12.95</span></div>
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1534787238916-9ba6764efd4f?w=200&q=75" alt="Soup and Sandwich" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>Daily Soup &amp; Half Sandwich</h4><p>Chef's homemade soup with your choice of half sandwich — ask server for today's</p></div><span class="menu-item-price">$11.95</span></div>
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1550317138-10000687a72b?w=200&q=75" alt="Grilled Cheese" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>Three-Cheese Grilled Sandwich</h4><p>Cheddar, gruyère &amp; brie on thick sourdough, tomato bisque on the side</p></div><span class="menu-item-price">$11.50</span></div>
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=200&q=75" alt="Caesar Salad" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>Grilled Chicken Caesar</h4><p>Romaine hearts, house Caesar dressing, parmesan, house-baked croutons</p></div><span class="menu-item-price">$13.95</span></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="tab-dinner">
+      <h2 class="menu-cat-title">Dinner <span>From 4pm</span></h2>
+      <div class="menu-items-grid">
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=200&q=75" alt="Pot Roast" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>Eleanor's Pot Roast</h4><p>Slow-braised beef, root vegetables, mashed potatoes, house gravy</p><div class="menu-item-badges"><span class="badge badge-popular">★ Fan Favorite</span></div></div><span class="menu-item-price">$22.95</span></div>
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=200&q=75" alt="Rigatoni" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>Sunday Meat Sauce Rigatoni</h4><p>Three-hour Bolognese, house pasta, fresh basil, aged Parmigiano</p></div><span class="menu-item-price">$18.95</span></div>
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=200&q=75" alt="Salmon" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>Pan-Seared Atlantic Salmon</h4><p>Herb butter, roasted asparagus, lemon caper sauce, wild rice</p></div><span class="menu-item-price">$24.95</span></div>
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=200&q=75" alt="Roast Chicken" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>Herb-Roasted Half Chicken</h4><p>Family recipe marinade, roasted garlic mashed, seasonal vegetables</p></div><span class="menu-item-price">$20.95</span></div>
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=200&q=75" alt="Meatloaf" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>Robert's Classic Meatloaf</h4><p>House-ground beef &amp; pork, ketchup glaze, buttery mashed potatoes, gravy</p></div><span class="menu-item-price">$17.95</span></div>
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=200&q=75" alt="Pasta Primavera" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>Garden Pasta Primavera</h4><p>Seasonal vegetables, olive oil, garlic, fresh herbs, shaved Parmesan</p><div class="menu-item-badges"><span class="badge badge-veg">✓ Vegetarian</span></div></div><span class="menu-item-price">$16.95</span></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="tab-desserts">
+      <h2 class="menu-cat-title">Desserts <span>Homemade Daily</span></h2>
+      <div class="menu-items-grid">
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?w=200&q=75" alt="Apple Pie" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>Eleanor's Apple Pie</h4><p>Warm McIntosh apple pie, cinnamon, flaky crust — à la mode or plain</p><div class="menu-item-badges"><span class="badge badge-popular">★ Fan Favorite</span></div></div><span class="menu-item-price">$7.50</span></div>
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=200&q=75" alt="Cheesecake" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>New York Cheesecake</h4><p>Dense, creamy house-baked cheesecake with fresh strawberry compote</p></div><span class="menu-item-price">$8.95</span></div>
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=200&q=75" alt="Lava Cake" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>Dark Chocolate Lava Cake</h4><p>Warm molten center, house vanilla ice cream, raspberry coulis</p><div class="menu-item-badges"><span class="badge badge-new">New</span></div></div><span class="menu-item-price">$9.50</span></div>
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1548365328-8c6db3220e4c?w=200&q=75" alt="Bread Pudding" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>Warm Bread Pudding</h4><p>Vanilla custard, golden raisins, bourbon caramel sauce</p></div><span class="menu-item-price">$8.50</span></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="tab-drinks">
+      <h2 class="menu-cat-title">Drinks <span>All Day</span></h2>
+      <div class="menu-items-grid">
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a318?w=200&q=75" alt="Coffee" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>House Drip Coffee</h4><p>Locally roasted blend, freshly brewed — bottomless refills</p></div><span class="menu-item-price">$3.50</span></div>
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=200&q=75" alt="Latte" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>Espresso &amp; Lattes</h4><p>Double espresso, latte, cappuccino, or americano</p></div><span class="menu-item-price">$4.50</span></div>
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=200&q=75" alt="Fresh Juice" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>Freshly Squeezed Juice</h4><p>Orange, grapefruit, or apple — pressed each morning</p></div><span class="menu-item-price">$5.00</span></div>
+        <div class="menu-item"><img class="menu-item-img" src="https://images.unsplash.com/photo-1497534446932-c925b458314e?w=200&q=75" alt="Milkshake" loading="lazy" onerror="this.classList.add('broken')"><div class="menu-item-info"><h4>House Milkshakes</h4><p>Vanilla, chocolate, or strawberry — made with local creamery ice cream</p></div><span class="menu-item-price">$7.50</span></div>
+      </div>
+    </div>
+
+  </div>
+  <div style="background:var(--charcoal);padding:3rem 5vw;text-align:center">
+    <p style="font-family:var(--font-s);color:rgba(255,255,255,.6);margin-bottom:1.5rem">Ready to visit? Reserve your table or give us a call.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <button class="btn-primary" onclick="navigate('contact')">Reserve a Table</button>
+      <a href="tel:+15085551234" class="btn-outline">📞 (508) 555-1234</a>
+    </div>
+  </div>
+</div><!-- /page-menu -->
+
+<!-- ═══════════════════ PAGE: ABOUT ═══════════════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero" style="margin-top:var(--nav-h)">
+    <div class="about-hero-bg"></div>
+    <div class="about-hero-content">
+      <p style="font-family:var(--font-s);font-size:.75rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light);margin-bottom:.75rem">Est. 1987 · Brockton, MA</p>
+      <h1 class="about-hero h1">Our Story</h1>
+      <p class="about-hero p">Three generations of family, one kitchen, countless memories.</p>
+    </div>
+  </div>
+  <div style="padding:5rem 5vw;background:var(--warm-white)">
+    <div class="story-grid">
+      <div class="story-body">
+        <p class="section-label">The Maplewood Family</p>
+        <h2 class="section-title" style="margin-bottom:2rem">A Corner Diner<br>That Became a <em>Community</em></h2>
+        <p>In the summer of 1987, Eleanor Maplewood stood at a small griddle in a rented corner space on Main Street and made her first plate of pancakes for the public. Beside her was her husband Robert, pouring coffee and cracking jokes with the handful of regulars who'd already wandered in. Neither of them knew they were building an institution.</p>
+        <p>Eleanor had grown up in rural Vermont, in a farmhouse where the kitchen was the center of everything. Her mother's recipe box — filled with handwritten cards, some spattered with ancient batter — was the only kitchen tool she trusted. When the Maplewoods moved to Brockton in 1985, Eleanor missed the simple, honest food of her upbringing. She decided to recreate it, not just for herself, but for anyone who walked through her door.</p>
+        <blockquote><p>"Food is how you tell someone they matter. Every plate we send out is us saying: we're glad you're here."<br><strong>— Eleanor Maplewood, 1994</strong></p></blockquote>
+        <p>The early years were hard. Robert worked double shifts while Eleanor baked pies before dawn. Their children — Michael, then twelve, and little Sarah, just seven — grew up doing homework in a corner booth while their mother cooked. The restaurant was their second home, then eventually, for Michael, it became his first.</p>
+        <p>Today, Michael Maplewood runs the kitchen alongside his own daughter, Lily, who studied culinary arts in Boston before returning to join the family business. The recipes haven't changed — not the pancakes, not the pot roast, not Eleanor's apple pie, which still sells out every single day.</p>
+        <p>Robert passed away in 2019, but his spirit fills every corner of this place. His old stool at the counter is still there. We wouldn't dream of removing it.</p>
+      </div>
+      <div class="story-images reveal">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80" alt="Maplewood Kitchen atmosphere" loading="lazy" onerror="this.classList.add('broken')">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80" alt="Chef at work" loading="lazy" onerror="this.classList.add('broken')">
+      </div>
+    </div>
+  </div>
+
+  <div class="team-section">
+    <p class="section-label">The People</p>
+    <h2 class="section-title">Meet the <em>Maplewood Family</em></h2>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <img src="https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=400&q=80" alt="Michael Maplewood" loading="lazy" onerror="this.classList.add('broken')">
+        <h3>Michael Maplewood</h3>
+        <p class="role">Head Chef & Co-Owner</p>
+        <p>Grew up bussing tables and doing homework in booth #4. Took over the kitchen in 2005 after culinary school and never looked back.</p>
+      </div>
+      <div class="team-card reveal">
+        <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=400&q=80" alt="Lily Maplewood" loading="lazy" onerror="this.classList.add('broken')">
+        <h3>Lily Maplewood</h3>
+        <p class="role">Sous Chef & Pastry</p>
+        <p>Third generation. Trained at Cambridge Culinary and returned to bring fresh ideas — while keeping Grandma Eleanor's recipes exactly as written.</p>
+      </div>
+      <div class="team-card reveal">
+        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=400&q=80" alt="Sandra Torres" loading="lazy" onerror="this.classList.add('broken')">
+        <h3>Sandra Torres</h3>
+        <p class="role">Front of House Manager</p>
+        <p>Has worked at Maplewood Kitchen for 18 years. Knows every regular by name and probably by order too.</p>
+      </div>
+      <div class="team-card reveal">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80" alt="James Liu" loading="lazy" onerror="this.classList.add('broken')">
+        <h3>James Liu</h3>
+        <p class="role">Line Cook</p>
+        <p>Seven years on the line. The fastest egg crack in Brockton. Specializes in breakfast and the daily soup rotation.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="values-section">
+    <div style="padding:5rem 5vw">
+      <p class="section-label">What We Believe</p>
+      <h2 class="section-title">Our Kitchen <em>Values</em></h2>
+      <div class="values-grid">
+        <div class="value-item reveal"><div class="icon">🌾</div><h4>Local First</h4><p>Every egg, every vegetable, every dairy product sourced from New England farms within 100 miles.</p></div>
+        <div class="value-item reveal"><div class="icon">📖</div><h4>Original Recipes</h4><p>We haven't changed Eleanor's core recipes in 36 years. Some things don't need improving.</p></div>
+        <div class="value-item reveal"><div class="icon">🤝</div><h4>Community Roots</h4><p>We sponsor the little league team, donate to the food bank, and hire local. Brockton has given us everything.</p></div>
+        <div class="value-item reveal"><div class="icon">🚫</div><h4>No Shortcuts</h4><p>Nothing arrives frozen. Nothing comes from a can. Everything is prepared the morning it's served.</p></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-about -->
+
+<!-- ═══════════════════ PAGE: SPECIALS ════════════════ -->
+<div class="page" id="page-specials">
+  <div class="specials-page-hero" style="margin-top:var(--nav-h)">
+    <div class="specials-page-hero-bg"></div>
+    <div class="specials-page-hero-content">
+      <p style="font-family:var(--font-s);font-size:.75rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light);margin-bottom:.75rem">Maplewood Kitchen</p>
+      <h1>This Week's Specials</h1>
+      <p>Fresh dishes crafted weekly — always in season, always from scratch.</p>
+    </div>
+  </div>
+
+  <div class="specials-category">
+    <div style="max-width:1200px;margin:0 auto">
+      <p class="section-label">Weekend Only</p>
+      <h2 class="section-title">Weekend <em>Brunch Specials</em></h2>
+      <p class="section-subtitle">Available Saturday &amp; Sunday, 7am – 2pm</p>
+      <div class="specials-big-grid">
+        <div class="specials-big-card"><img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80" alt="Pancakes" loading="lazy" onerror="this.classList.add('broken')"><div class="specials-big-card-body"><p class="special-label">Weekend Brunch</p><h3>Stacked Buttermilk Pancakes</h3><p>Three fluffy cakes with fresh Vermont maple syrup, whipped butter, and seasonal berries fresh from our local farm supplier.</p><div class="special-meta"><span class="special-meta-price">$12.95</span><span class="special-meta-avail">Sat–Sun<br>7am – 2pm</span></div></div></div>
+        <div class="specials-big-card"><img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=600&q=80" alt="French Toast Casserole" loading="lazy" onerror="this.classList.add('broken')"><div class="specials-big-card-body"><p class="special-label">Weekend Brunch</p><h3>Baked French Toast Casserole</h3><p>Overnight brioche bake with brown sugar streusel, cinnamon, seasonal fruit compote, and crème fraîche.</p><div class="special-meta"><span class="special-meta-price">$14.50</span><span class="special-meta-avail">Sat–Sun<br>7am – 2pm</span></div></div></div>
+        <div class="specials-big-card"><img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&q=80" alt="Eggs Florentine" loading="lazy" onerror="this.classList.add('broken')"><div class="specials-big-card-body"><p class="special-label">Weekend Brunch</p><h3>Eggs Florentine</h3><p>Poached eggs on wilted spinach and house-cured salmon, classic hollandaise, toasted sourdough round.</p><div class="special-meta"><span class="special-meta-price">$15.95</span><span class="special-meta-avail">Sat–Sun<br>7am – 2pm</span></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="specials-category">
+    <div style="max-width:1200px;margin:0 auto">
+      <p class="section-label">All Week</p>
+      <h2 class="section-title">Daily <em>Chef's Specials</em></h2>
+      <p class="section-subtitle">Rotating daily — based on what's freshest from our local suppliers.</p>
+      <div class="specials-big-grid">
+        <div class="specials-big-card"><img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=600&q=80" alt="Smash Burger" loading="lazy" onerror="this.classList.add('broken')"><div class="specials-big-card-body"><p class="special-label">Monday – Friday</p><h3>The Maplewood Smash Burger</h3><p>Double-smashed locally-sourced beef, house special sauce, sharp Vermont cheddar, caramelized onions, crispy lettuce, brioche bun. Fries included.</p><div class="special-meta"><span class="special-meta-price">$15.50</span><span class="special-meta-avail">Mon–Fri<br>11am – 4pm</span></div></div></div>
+        <div class="specials-big-card"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Pot Roast" loading="lazy" onerror="this.classList.add('broken')"><div class="specials-big-card-body"><p class="special-label">Wednesday Special</p><h3>Eleanor's Wednesday Pot Roast</h3><p>Slow-braised beef with root vegetables, buttery mashed potatoes, rich house gravy. Been on the Wednesday board for 30 years.</p><div class="special-meta"><span class="special-meta-price">$19.95</span><span class="special-meta-avail">Wednesday<br>4pm – close</span></div></div></div>
+        <div class="specials-big-card"><img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600&q=80" alt="Salmon" loading="lazy" onerror="this.classList.add('broken')"><div class="specials-big-card-body"><p class="special-label">Friday Special</p><h3>Friday Night Salmon</h3><p>Pan-seared Atlantic salmon, lemon herb butter, seasonal roasted vegetables, wild rice pilaf. Fresh delivery every Friday morning.</p><div class="special-meta"><span class="special-meta-price">$22.95</span><span class="special-meta-avail">Friday<br>4pm – close</span></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="specials-category" style="background:var(--charcoal);color:#fff">
+    <div style="max-width:1200px;margin:0 auto">
+      <p class="section-label" style="color:var(--gold-light)"><span style="display:inline-block;width:30px;height:1px;background:var(--gold-light);vertical-align:middle;margin-right:.75rem"></span>June 2024</p>
+      <h2 class="section-title" style="color:#fff">Seasonal <em style="color:var(--gold-light)">June Menu</em></h2>
+      <p class="section-subtitle" style="color:rgba(255,255,255,.6)">Local strawberries are in. Rhubarb is peak. These dishes only exist for a few more weeks.</p>
+      <div class="specials-big-grid" style="margin-top:2.5rem">
+        <div class="specials-big-card" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80" alt="Strawberry Rhubarb Pie" loading="lazy" onerror="this.classList.add('broken')"><div class="specials-big-card-body"><p class="special-label">June Only</p><h3 style="color:#fff">Strawberry Rhubarb Pie</h3><p style="color:rgba(255,255,255,.6)">Eleanor's recipe adapted with local June strawberries and fresh rhubarb. Available only until the season ends.</p><div class="special-meta"><span class="special-meta-price">$8.50</span><span class="special-meta-avail" style="color:rgba(255,255,255,.5)">While<br>stocks last</span></div></div></div>
+        <div class="specials-big-card" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80" alt="Summer Salad" loading="lazy" onerror="this.classList.add('broken')"><div class="specials-big-card-body"><p class="special-label">June Special</p><h3 style="color:#fff">Local Strawberry Summer Salad</h3><p style="color:rgba(255,255,255,.6)">Mixed greens, fresh local strawberries, toasted pecans, shaved fennel, balsamic reduction, burrata.</p><div class="special-meta"><span class="special-meta-price">$14.50</span><span class="special-meta-avail" style="color:rgba(255,255,255,.5)">June<br>All day</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-specials -->
+
+<!-- ═══════════════════ PAGE: GALLERY ════════════════ -->
+<div class="page" id="page-gallery">
+  <div class="gallery-hero" style="margin-top:var(--nav-h)">
+    <div class="gallery-hero-bg"></div>
+    <div class="gallery-hero-content">
+      <p style="font-family:var(--font-s);font-size:.75rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light);margin-bottom:.75rem">Maplewood Kitchen</p>
+      <h1>Photo Gallery</h1>
+      <p>A peek inside our kitchen, our dining room, and our plates.</p>
+    </div>
+  </div>
+  <div class="gallery-filter">
+    <button class="gf-btn active" data-filter="all">All Photos</button>
+    <button class="gf-btn" data-filter="food">Food &amp; Dishes</button>
+    <button class="gf-btn" data-filter="interior">Dining Room</button>
+    <button class="gf-btn" data-filter="kitchen">Kitchen</button>
+  </div>
+  <div class="gallery-main">
+    <div class="gallery-masonry" id="galleryMasonry">
+      <div class="gallery-masonry-item" data-category="food" data-src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=1200&q=85">
+        <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&q=80" alt="Breakfast platter" loading="lazy" onerror="this.classList.add('broken')">
+        <div class="gm-overlay"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+        <div class="gm-caption">The Full Maplewood Breakfast</div>
+      </div>
+      <div class="gallery-masonry-item" data-category="interior" data-src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=85">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="Dining room" loading="lazy" onerror="this.classList.add('broken')">
+        <div class="gm-overlay"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+        <div class="gm-caption">Our warm dining room</div>
+      </div>
+      <div class="gallery-masonry-item" data-category="food" data-src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=1000&q=85">
+        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=500&q=80" alt="Pancakes" loading="lazy" onerror="this.classList.add('broken')">
+        <div class="gm-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <div class="gm-caption">Buttermilk Pancakes</div>
+      </div>
+      <div class="gallery-masonry-item" data-category="kitchen" data-src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1000&q=85">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&q=80" alt="Kitchen" loading="lazy" onerror="this.classList.add('broken')">
+        <div class="gm-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <div class="gm-caption">Fresh prep every morning</div>
+      </div>
+      <div class="gallery-masonry-item" data-category="food" data-src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=1000&q=85">
+        <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=500&q=80" alt="Smash Burger" loading="lazy" onerror="this.classList.add('broken')">
+        <div class="gm-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <div class="gm-caption">The Maplewood Smash Burger</div>
+      </div>
+      <div class="gallery-masonry-item" data-category="food" data-src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=1000&q=85">
+        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&q=80" alt="Desserts" loading="lazy" onerror="this.classList.add('broken')">
+        <div class="gm-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <div class="gm-caption">House-made desserts</div>
+      </div>
+      <div class="gallery-masonry-item" data-category="interior" data-src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=85">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Restaurant interior" loading="lazy" onerror="this.classList.add('broken')">
+        <div class="gm-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <div class="gm-caption">Evening atmosphere</div>
+      </div>
+      <div class="gallery-masonry-item" data-category="food" data-src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a318?w=1000&q=85">
+        <img src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a318?w=500&q=80" alt="Coffee" loading="lazy" onerror="this.classList.add('broken')">
+        <div class="gm-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <div class="gm-caption">Fresh-roasted coffee daily</div>
+      </div>
+      <div class="gallery-masonry-item" data-category="food" data-src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1000&q=85">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80" alt="Dinner plate" loading="lazy" onerror="this.classList.add('broken')">
+        <div class="gm-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <div class="gm-caption">Dinner service</div>
+      </div>
+      <div class="gallery-masonry-item" data-category="kitchen" data-src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1000&q=85">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&q=80" alt="Bar area" loading="lazy" onerror="this.classList.add('broken')">
+        <div class="gm-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <div class="gm-caption">The counter seats</div>
+      </div>
+      <div class="gallery-masonry-item" data-category="food" data-src="https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?w=1000&q=85">
+        <img src="https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?w=500&q=80" alt="Apple Pie" loading="lazy" onerror="this.classList.add('broken')">
+        <div class="gm-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <div class="gm-caption">Eleanor's Apple Pie</div>
+      </div>
+      <div class="gallery-masonry-item" data-category="interior" data-src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=1000&q=85">
+        <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=500&q=80" alt="Cheesecake" loading="lazy" onerror="this.classList.add('broken')">
+        <div class="gm-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <div class="gm-caption">House cheesecake</div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-gallery -->
+
+<!-- ═══════════════════ PAGE: CONTACT ════════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-hero" style="margin-top:var(--nav-h)">
+    <div class="contact-hero-bg"></div>
+    <div class="contact-hero-content">
+      <p style="font-family:var(--font-s);font-size:.75rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light);margin-bottom:.75rem">Maplewood Kitchen</p>
+      <h1>Reserve a Table</h1>
+      <p>Walk-ins always welcome — book ahead for weekends and large groups.</p>
+    </div>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <p class="section-label">Make a Reservation</p>
+      <h2 class="section-title">Book Your<br><em>Table Today</em></h2>
+      <p class="section-subtitle">Fill out the form and we'll call you within 2 hours to confirm.</p>
+      <form class="res-form" id="resForm" onsubmit="submitForm(event)">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="Eleanor" required></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Maplewood" required></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="(508) 555-0000" required></div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@example.com"></div>
+        <div class="form-group"><label>Preferred Date</label><input type="date" id="resDate" required></div>
+        <div class="form-group"><label>Preferred Time</label><select><option>7:00 AM</option><option>8:00 AM</option><option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option><option>5:00 PM</option><option>6:00 PM</option><option>7:00 PM</option><option>8:00 PM</option></select></div>
+        <div class="form-group"><label>Number of Guests</label><select><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5–6 guests</option><option>7–10 guests</option><option>Large party (10+)</option></select></div>
+        <div class="form-group"><label>Occasion</label><select><option value="">No special occasion</option><option>Birthday</option><option>Anniversary</option><option>Family gathering</option><option>Business lunch</option></select></div>
+        <div class="form-group full"><label>Special Requests</label><textarea placeholder="Dietary restrictions, high chair needed, window seat, accessibility needs..."></textarea></div>
+        <div class="full"><button type="submit" class="btn-primary" style="width:100%;padding:1rem;font-size:1rem">Request Reservation</button></div>
+      </form>
+      <div class="form-success" id="formSuccess">✅ Thank you! Your reservation request has been received. We'll call you within 2 hours to confirm. We look forward to seeing you at Maplewood Kitchen!</div>
+    </div>
+    <div class="contact-sidebar">
+      <div class="contact-info-card">
+        <h3>Find Us</h3>
+        <div class="contact-info-row"><div class="ci-icon">📍</div><div><p class="ci-label">Address</p><p class="ci-value">142 Main Street<br>Brockton, MA 02301</p></div></div>
+        <div class="contact-info-row"><div class="ci-icon">📞</div><div><p class="ci-label">Phone</p><p class="ci-value"><a href="tel:+15085551234">(508) 555-1234</a></p></div></div>
+        <div class="contact-info-row"><div class="ci-icon">✉️</div><div><p class="ci-label">Email</p><p class="ci-value"><a href="mailto:hello@maplewoodkitchen.com">hello@maplewoodkitchen.com</a></p></div></div>
+        <a href="https://maps.google.com/?q=142+Main+Street+Brockton+MA" target="_blank" rel="noopener" class="map-link">🗺️ Get Directions on Google Maps →</a>
+      </div>
+      <div class="hours-card">
+        <h3>Hours</h3>
+        <div class="hr-row"><span class="hr-day">Mon – Fri</span><span class="hr-time">6:00 AM – 9:00 PM</span></div>
+        <div class="hr-row"><span class="hr-day">Saturday</span><span class="hr-time">6:00 AM – 10:00 PM</span></div>
+        <div class="hr-row"><span class="hr-day">Sunday</span><span class="hr-time">7:00 AM – 8:00 PM</span></div>
+        <div class="hr-row"><span class="hr-day">Holidays</span><span class="hr-time" style="color:rgba(255,255,255,.5)">Call Ahead</span></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-contact -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" onclick="navigate('home')" style="cursor:pointer">Maplewood <span>Kitchen</span></a>
+      <p>A family-owned kitchen serving Brockton's finest homemade breakfast, lunch, and dinner since 1987. Come hungry. Leave happy.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">f</a>
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">y</a>
+        <a href="#" class="social-link">g</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Menu</h4>
+      <ul>
+        <li><a onclick="navigate('menu')">Breakfast</a></li>
+        <li><a onclick="navigate('menu')">Lunch</a></li>
+        <li><a onclick="navigate('menu')">Dinner</a></li>
+        <li><a onclick="navigate('menu')">Desserts</a></li>
+        <li><a onclick="navigate('specials')">Daily Specials</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <ul>
+        <li>142 Main Street</li>
+        <li>Brockton, MA 02301</li>
+        <li><a href="tel:+15085551234">(508) 555-1234</a></li>
+        <li>Mon–Fri: 6am–9pm</li>
+        <li>Sat: 6am–10pm</li>
+        <li>Sun: 7am–8pm</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a onclick="navigate('about')">Our Story</a></li>
+        <li><a onclick="navigate('gallery')">Photo Gallery</a></li>
+        <li><a onclick="navigate('specials')">Weekly Specials</a></li>
+        <li><a onclick="navigate('contact')">Reservations</a></li>
+        <li><a href="mailto:hello@maplewoodkitchen.com">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Maplewood Kitchen. All rights reserved.</span>
+    <span>Made with ❤️ in Brockton, Massachusetts</span>
+  </div>
+</footer>
+
+<!-- MOBILE CALL -->
+<div class="mobile-cta" id="mobileCta">
+  <a href="tel:+15085551234">📞 Tap to Call · (508) 555-1234</a>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose">×</button>
+  <img id="lbImg" src="" alt="">
+</div>
+
+<script>
+// ── NAVIGATION ──────────────────────────────────────
+var currentPage = 'home';
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+  var el = document.getElementById('page-' + page);
+  if (el) {
+    el.classList.add('active');
+    currentPage = page;
+  }
+  document.querySelectorAll('.nav-links a[data-page]').forEach(function(a) {
+    a.classList.toggle('active-link', a.dataset.page === page);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  navLinks.classList.remove('open');
+  if (page === 'home') {
+    nav.classList.remove('scrolled');
+  }
+  triggerReveal();
+}
+
+// ── NAV SCROLL ──────────────────────────────────────
+var nav = document.getElementById('nav');
+window.addEventListener('scroll', function() {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+// ── HAMBURGER ──────────────────────────────────────
+var hamburger = document.getElementById('hamburger');
+var navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click', function() {
+  navLinks.classList.toggle('open');
+});
+
+// ── PARALLAX HERO ───────────────────────────────────
+var heroBg = document.getElementById('heroBg');
+window.addEventListener('scroll', function() {
+  if (currentPage === 'home' && heroBg && window.scrollY < window.innerHeight * 1.2) {
+    heroBg.style.transform = 'translateY(' + (window.scrollY * 0.28) + 'px)';
+  }
+}, { passive: true });
+
+// ── MENU TABS ───────────────────────────────────────
+document.querySelectorAll('.menu-cat-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.menu-cat-btn').forEach(function(b) { b.classList.remove('active'); });
+    document.querySelectorAll('.menu-panel').forEach(function(p) { p.classList.remove('active'); });
+    btn.classList.add('active');
+    var t = document.getElementById('tab-' + btn.dataset.tab);
+    if (t) t.classList.add('active');
+  });
+});
+
+// ── GALLERY FILTER ──────────────────────────────────
+document.querySelectorAll('.gf-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.gf-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    var filter = btn.dataset.filter;
+    document.querySelectorAll('.gallery-masonry-item').forEach(function(item) {
+      if (filter === 'all' || item.dataset.category === filter) {
+        item.style.display = 'block';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  });
+});
+
+// ── SCROLL REVEAL ───────────────────────────────────
+function triggerReveal() {
+  setTimeout(function() {
+    var reveals = document.querySelectorAll('.page.active .reveal');
+    reveals.forEach(function(el) {
+      el.classList.remove('visible');
+    });
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(function(el) { observer.observe(el); });
+  }, 100);
+}
+triggerReveal();
+
+// ── LIGHTBOX ────────────────────────────────────────
+var lightbox = document.getElementById('lightbox');
+var lbImg = document.getElementById('lbImg');
+document.addEventListener('click', function(e) {
+  var item = e.target.closest('.gallery-masonry-item');
+  if (item) {
+    lbImg.src = item.dataset.src || item.querySelector('img').src;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+});
+document.getElementById('lbClose').addEventListener('click', function() { closeLb(); });
+lightbox.addEventListener('click', function(e) { if (e.target === lightbox) closeLb(); });
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLb(); });
+function closeLb() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(function() { lbImg.src = ''; }, 300);
+}
+
+// ── FORM ────────────────────────────────────────────
+function submitForm(e) {
+  e.preventDefault();
+  document.getElementById('resForm').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+
+// ── DATE MIN ────────────────────────────────────────
+var dateInput = document.getElementById('resDate');
+if (dateInput) dateInput.min = new Date().toISOString().split('T')[0];
+
+// ── MOBILE CTA ──────────────────────────────────────
+var mobileCta = document.getElementById('mobileCta');
+if (mobileCta) {
+  var pageContact = document.getElementById('page-contact');
+  var ctaObserver = new IntersectionObserver(function(entries) {
+    if (currentPage === 'contact') { mobileCta.style.display = 'none'; }
+    else { mobileCta.style.display = ''; }
+  });
+}
+document.addEventListener('scroll', function() {
+  if (mobileCta) {
+    mobileCta.style.display = (currentPage === 'contact') ? 'none' : '';
+  }
+}, { passive: true });
+</script>
+</body>
+</html>
